@@ -1,4 +1,4 @@
-import { ArrowRight, BrainCircuit, Cpu, FileBadge2, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, BrainCircuit, Cpu, FileBadge2, Gamepad2, MapPin, Sparkles } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import { SectionId } from '../../types/portfolio';
 
@@ -8,107 +8,119 @@ interface AboutPageProps {
 
 export function AboutPage({ onOpenTab }: AboutPageProps) {
   return (
-    <div className="space-y-8 text-cyber-fg">
-      {/* Cyberpunk Hero Banner */}
-      <section className="relative cyber-chamfer border border-cyber-cyan/40 bg-cyber-surface/90 p-6 md:p-10 shadow-neon-cyan overflow-hidden">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-cyber-cyan/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-16 left-1/4 h-56 w-56 rounded-full bg-cyber-pink/15 blur-3xl" />
+    <div className="space-y-7 text-slate-900">
+      {/* Mario World Hero Banner */}
+      <section className="pixel-card p-6 md:p-9 relative overflow-hidden">
+        <div className="mario-brick-pattern h-4 -mx-6 md:-mx-9 -mt-6 md:-mt-9 mb-6 border-b-4 border-slate-950" />
 
-        {/* Corner HUD brackets */}
-        <div className="relative space-y-5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-cyber-pink/50 bg-cyber-pink/10 text-cyber-pink text-xs font-mono tracking-wider">
-            <BrainCircuit className="w-3.5 h-3.5" />
-            <span>SECTOR 01 // NEURAL PROFILE &amp; AI/ML CORE</span>
+        <div className="space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-mario-yellow border-2 border-slate-950 shadow-pixel-sm font-pixel text-[10px] text-slate-950">
+            <BrainCircuit className="w-4 h-4 text-mario-red" />
+            <span>WORLD 1-1 // AI &amp; ML SPECIALIZATION</span>
           </div>
 
           <div>
-            <h1 className="font-display text-3xl md:text-5xl font-extrabold tracking-wide text-white uppercase">
+            <h1 className="font-pixel text-xl sm:text-2xl md:text-3xl text-slate-950 leading-snug">
               {portfolioData.name}
             </h1>
-            <p className="mt-2 font-mono text-base md:text-xl font-semibold text-cyber-cyan">
-              &gt; {portfolioData.profession}
+            <p className="mt-2 font-mono text-base md:text-xl font-bold text-mario-red">
+              ★ {portfolioData.profession}
             </p>
-            <p className="mt-2 inline-flex items-center gap-1.5 text-xs md:text-sm text-cyber-muted font-mono">
-              <MapPin className="w-3.5 h-3.5 text-cyber-pink" />
+            <p className="mt-2 inline-flex items-center gap-1.5 text-xs md:text-sm font-mono text-slate-700">
+              <MapPin className="w-4 h-4 text-mario-green" />
               <span>{portfolioData.contact.location}</span>
             </p>
           </div>
 
-          <p className="text-sm md:text-base text-cyber-fg/90 leading-relaxed max-w-3xl">
+          <p className="text-sm md:text-base text-slate-800 leading-relaxed max-w-3xl">
             {portfolioData.about.summary}
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">
             <button
               type="button"
+              onClick={() => onOpenTab('game')}
+              className="pixel-btn inline-flex items-center gap-2 px-5 py-3 bg-mario-red hover:bg-mario-red-dark text-white font-pixel text-[10px] md:text-xs"
+            >
+              <Gamepad2 className="w-4 h-4 text-mario-yellow" />
+              <span>PLAY MARIO GAME</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => onOpenTab('projects')}
-              className="cyber-chamfer-sm inline-flex items-center gap-2 px-5 py-2.5 bg-cyber-cyan text-slate-950 font-display font-bold text-xs tracking-wider hover:bg-cyber-yellow transition-colors shadow-neon-cyan"
+              className="pixel-btn inline-flex items-center gap-2 px-4 py-3 bg-mario-green hover:bg-mario-green-dark text-white font-pixel text-[10px]"
             >
               <Cpu className="w-4 h-4" />
-              <span>DEPLOY PROJECTS</span>
+              <span>PROJECTS</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
+
             <button
               type="button"
               onClick={() => onOpenTab('certifications')}
-              className="cyber-chamfer-sm inline-flex items-center gap-2 px-5 py-2.5 bg-cyber-panel hover:bg-cyber-pink/15 text-cyber-pink border border-cyber-pink/60 font-display font-semibold text-xs tracking-wider transition-colors shadow-neon-pink"
+              className="pixel-btn inline-flex items-center gap-2 px-4 py-3 bg-mario-yellow hover:bg-amber-300 text-slate-950 font-pixel text-[10px]"
             >
-              <FileBadge2 className="w-4 h-4" />
-              <span>CERTIFICATIONS ({portfolioData.certifications.length})</span>
+              <FileBadge2 className="w-4 h-4 text-mario-red" />
+              <span>CERTS ({portfolioData.certifications.length})</span>
             </button>
+
             <button
               type="button"
               onClick={() => onOpenTab('contact')}
-              className="cyber-chamfer-sm inline-flex items-center gap-2 px-5 py-2.5 bg-cyber-panel hover:border-cyber-cyan text-cyber-fg border border-cyber-border font-mono text-xs tracking-wider transition-colors"
+              className="pixel-btn inline-flex items-center gap-2 px-4 py-3 bg-white hover:bg-slate-100 text-slate-950 font-mono font-bold text-xs"
             >
-              <span>ESTABLISH LINK // CONTACT</span>
+              <span>CONTACT PIPE</span>
             </button>
           </div>
         </div>
       </section>
 
-      {/* Telemetry Metrics Strip */}
+      {/* Question-Block Stats Row */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-        {portfolioData.about.metrics.map((metric, idx) => (
+        {portfolioData.about.metrics.map((metric) => (
           <div
             key={metric.label}
-            className="cyber-chamfer-sm border border-cyber-border hover:border-cyber-cyan/50 bg-cyber-surface/85 p-4 transition-colors"
+            className="bg-mario-yellow border-4 border-slate-950 shadow-pixel p-4 flex flex-col justify-between"
           >
-            <div className="text-[10px] font-mono uppercase tracking-widest text-cyber-muted">
-              0{idx + 1} // {metric.label}
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono font-bold uppercase text-slate-800">
+                {metric.label}
+              </span>
+              <span className="font-pixel text-xs text-mario-brick">?</span>
             </div>
-            <div className="mt-1.5 font-display text-sm md:text-base font-bold text-cyber-cyan">
+            <div className="mt-2 font-mono text-sm md:text-base font-extrabold text-slate-950">
               {metric.value}
             </div>
           </div>
         ))}
       </section>
 
-      {/* Bio Overview */}
-      <section className="cyber-chamfer border border-cyber-border bg-cyber-surface/75 p-6 md:p-7 space-y-4">
-        <div className="font-mono text-xs uppercase tracking-widest text-cyber-pink border-b border-cyber-border pb-2.5">
-          // SYSTEM_BRIEFING :: ENGINEERING &amp; VENTURES
+      {/* Story Card */}
+      <section className="pixel-card p-6 md:p-7 space-y-4">
+        <div className="font-pixel text-xs text-mario-brick border-b-2 border-slate-950 pb-2.5">
+          QUEST LOG // ENGINEERING &amp; VENTURES
         </div>
         {portfolioData.about.paragraphs.map((paragraph, idx) => (
-          <p key={idx} className="text-sm md:text-base text-cyber-fg/85 leading-relaxed">
+          <p key={idx} className="text-sm md:text-base text-slate-800 leading-relaxed">
             {paragraph}
           </p>
         ))}
       </section>
 
-      {/* Research Interests */}
-      <section className="cyber-chamfer border border-cyber-purple/40 bg-cyber-surface/75 p-6 space-y-3.5">
-        <div className="flex items-center gap-2 font-display text-xs md:text-sm tracking-wider text-white uppercase">
-          <Sparkles className="w-4 h-4 text-cyber-yellow" />
-          <span>Active Research Vectors</span>
+      {/* Research Power-Ups */}
+      <section className="pixel-card p-6 space-y-3.5">
+        <div className="flex items-center gap-2 font-pixel text-xs text-slate-950">
+          <Sparkles className="w-4 h-4 text-mario-red" />
+          <span>RESEARCH POWER-UPS</span>
         </div>
         <div className="flex flex-wrap gap-2.5">
           {portfolioData.researchInterests.map((interest) => (
             <span
               key={interest}
-              className="cyber-chamfer-sm px-3.5 py-1.5 text-xs font-mono bg-cyber-panel text-cyber-cyan border border-cyber-cyan/35 hover:border-cyber-pink hover:text-cyber-pink transition-colors"
+              className="px-3.5 py-1.5 text-xs font-mono font-bold bg-white text-slate-950 border-2 border-slate-950 shadow-pixel-sm hover:bg-mario-yellow transition-colors"
             >
-              {interest}
+              ★ {interest}
             </span>
           ))}
         </div>

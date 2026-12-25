@@ -7,7 +7,8 @@ export type SectionId =
   | 'certifications'
   | 'leadership'
   | 'awards'
-  | 'contact';
+  | 'contact'
+  | 'game';
 
 export type ThemeId = 'neural-dark' | 'jupyter-midnight' | 'cuda-emerald';
 

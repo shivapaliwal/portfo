@@ -22,13 +22,13 @@ export function ProjectsPage() {
       : portfolioData.projects.filter((p) => p.domain === domain);
 
   return (
-    <div className="space-y-6 text-cyber-fg">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-cyber-border pb-4">
+    <div className="space-y-6 text-slate-900">
+      <div className="pixel-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="font-mono text-xs text-cyber-pink mb-1">SECTOR 04 // DEPLOYED MODELS</div>
-          <h1 className="font-display text-2xl md:text-3xl font-bold text-white flex items-center gap-2.5 uppercase tracking-wide">
-            <Cpu className="w-6 h-6 text-cyber-lime" />
-            <span>Projects &amp; AI Systems</span>
+          <div className="font-pixel text-[10px] text-mario-red mb-1.5">WORLD 1-4 // BOSS STAGES</div>
+          <h1 className="font-pixel text-lg md:text-xl text-slate-950 flex items-center gap-2.5">
+            <Cpu className="w-5 h-5 text-mario-green" />
+            <span>AI &amp; ML PROJECTS</span>
           </h1>
         </div>
 
@@ -38,10 +38,10 @@ export function ProjectsPage() {
               key={d}
               type="button"
               onClick={() => setDomain(d)}
-              className={`cyber-chamfer-sm px-3 py-1.5 text-xs font-mono border transition-colors ${
+              className={`px-3 py-1.5 text-xs font-mono font-bold border-2 border-slate-950 transition-colors ${
                 domain === d
-                  ? 'bg-cyber-cyan text-slate-950 border-cyber-cyan font-bold shadow-neon-cyan'
-                  : 'bg-cyber-panel text-cyber-muted border-cyber-border hover:text-white hover:border-cyber-pink/50'
+                  ? 'bg-mario-green text-white shadow-pixel-sm'
+                  : 'bg-white text-slate-900 hover:bg-mario-yellow'
               }`}
             >
               {d}
@@ -52,33 +52,30 @@ export function ProjectsPage() {
 
       <div className="grid grid-cols-1 gap-5">
         {projects.map((project, idx) => (
-          <article
-            key={project.title}
-            className="cyber-chamfer border border-cyber-border hover:border-cyber-cyan/60 bg-cyber-surface/90 p-5 md:p-6 space-y-3.5 transition-all"
-          >
+          <article key={project.title} className="pixel-card p-5 md:p-6 space-y-3.5">
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
               <div>
-                <div className="font-mono text-[11px] text-cyber-pink mb-1">
-                  MODULE_0{idx + 1} // {project.domain.toUpperCase()}
+                <div className="font-pixel text-[10px] text-mario-brick mb-1">
+                  STAGE 0{idx + 1} // {project.domain.toUpperCase()}
                 </div>
-                <h2 className="font-display text-lg md:text-xl font-bold text-white tracking-wide">
+                <h2 className="text-lg md:text-xl font-extrabold text-slate-950">
                   {project.title}
                 </h2>
-                <p className="text-xs md:text-sm font-mono text-cyber-cyan mt-1">
+                <p className="text-xs md:text-sm font-mono font-bold text-mario-red mt-0.5">
                   {project.subtitle}
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-[11px] font-mono bg-cyber-lime/10 text-cyber-lime border border-cyber-lime/40 self-start shrink-0">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-mono font-bold bg-mario-yellow text-slate-950 border-2 border-slate-950 self-start shrink-0">
                 <Layers className="w-3.5 h-3.5" />
                 {project.status}
               </span>
             </div>
 
-            <p className="text-sm md:text-base text-cyber-fg/90 leading-relaxed">
+            <p className="text-sm md:text-base text-slate-800 leading-relaxed">
               {project.description}
             </p>
 
-            <ul className="list-disc list-outside ml-5 space-y-1 text-sm text-cyber-fg/80">
+            <ul className="list-disc list-outside ml-5 space-y-1 text-sm text-slate-700">
               {project.highlights.map((h, i) => (
                 <li key={i}>{h}</li>
               ))}
@@ -88,7 +85,7 @@ export function ProjectsPage() {
               {project.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-0.5 rounded text-xs font-mono bg-cyber-panel text-cyber-cyan border border-cyber-cyan/25"
+                  className="px-2.5 py-0.5 text-xs font-mono font-semibold bg-white text-slate-900 border-2 border-slate-950"
                 >
                   {tech}
                 </span>

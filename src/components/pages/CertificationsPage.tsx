@@ -36,33 +36,33 @@ export function CertificationsPage() {
       : portfolioData.certifications.filter((c) => c.category === cat).length;
 
   return (
-    <div className="space-y-6 text-cyber-fg">
+    <div className="space-y-6 text-slate-900">
       {/* Header */}
-      <div className="border-b border-cyber-border pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div className="pixel-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="font-mono text-xs text-cyber-pink mb-1">
-            SECTOR 06 // VERIFIED CREDENTIALS
+          <div className="font-pixel text-[10px] text-mario-red mb-1.5">
+            WORLD 1-6 // STAR BADGES
           </div>
-          <h1 className="font-display text-2xl md:text-3xl font-bold text-white flex items-center gap-2.5 uppercase tracking-wide">
-            <FileBadge2 className="w-6 h-6 text-cyber-cyan" />
-            <span>Certifications &amp; Training</span>
+          <h1 className="font-pixel text-lg md:text-xl text-slate-950 flex items-center gap-2.5">
+            <FileBadge2 className="w-5 h-5 text-mario-red" />
+            <span>CERTIFICATIONS</span>
           </h1>
         </div>
-        <span className="cyber-chamfer-sm px-3.5 py-1.5 text-xs font-mono bg-cyber-pink/15 text-cyber-pink border border-cyber-pink/50 self-start">
-          {portfolioData.certifications.length} CREDENTIALS LOADED
+        <span className="px-3.5 py-1.5 text-xs font-pixel bg-mario-yellow text-slate-950 border-3 border-slate-950 shadow-pixel-sm self-start">
+          ★ {portfolioData.certifications.length} COLLECTED
         </span>
       </div>
 
       {/* Search & Category Filters */}
       <div className="space-y-3">
         <div className="relative">
-          <Search className="w-4 h-4 text-cyber-cyan absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Scan credentials (e.g. TensorFlow, Neural Networks, SQL, C++)..."
-            className="w-full pl-10 pr-4 py-2.5 rounded bg-cyber-surface border border-cyber-border text-sm font-mono text-cyber-fg placeholder:text-cyber-muted/60 focus:outline-none focus:border-cyber-cyan"
+            placeholder="Search badges (e.g. TensorFlow, Neural Networks, SQL, C++)..."
+            className="w-full pl-10 pr-4 py-2.5 bg-white border-3 border-slate-950 shadow-pixel-sm text-sm font-mono text-slate-950 placeholder:text-slate-500 focus:outline-none"
           />
         </div>
 
@@ -72,10 +72,10 @@ export function CertificationsPage() {
               key={cat}
               type="button"
               onClick={() => setCategory(cat)}
-              className={`cyber-chamfer-sm px-3 py-1.5 text-xs font-mono border transition-colors ${
+              className={`px-3 py-1.5 text-xs font-mono font-bold border-2 border-slate-950 transition-colors ${
                 category === cat
-                  ? 'bg-cyber-cyan text-slate-950 border-cyber-cyan font-bold shadow-neon-cyan'
-                  : 'bg-cyber-panel text-cyber-muted border-cyber-border hover:text-white hover:border-cyber-pink/50'
+                  ? 'bg-mario-red text-white shadow-pixel-sm'
+                  : 'bg-white text-slate-900 hover:bg-mario-yellow'
               }`}
             >
               {cat} ({countFor(cat)})
@@ -86,26 +86,26 @@ export function CertificationsPage() {
 
       {/* Certifications Grid */}
       {filtered.length === 0 ? (
-        <div className="cyber-chamfer border border-cyber-border bg-cyber-surface/70 p-8 text-center text-sm font-mono text-cyber-muted">
-          NO CREDENTIALS MATCH &quot;{query}&quot;
+        <div className="pixel-card p-8 text-center text-sm font-mono text-slate-700">
+          No certifications match &quot;{query}&quot;.
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filtered.map((cert) => (
             <article
               key={cert.name}
-              className="cyber-chamfer border border-cyber-border hover:border-cyber-cyan/60 bg-cyber-surface/90 p-5 flex flex-col justify-between gap-3 transition-all"
+              className="pixel-card p-5 flex flex-col justify-between gap-3"
             >
               <div className="space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded text-[11px] font-mono bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/35">
+                  <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold bg-mario-yellow text-slate-950 border-2 border-slate-950">
                     {cert.category}
                   </span>
                   <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[11px] font-mono border ${
+                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-mono font-bold border-2 border-slate-950 ${
                       cert.kind === 'Notebooks'
-                        ? 'bg-cyber-pink/15 text-cyber-pink border-cyber-pink/40'
-                        : 'bg-cyber-lime/10 text-cyber-lime border-cyber-lime/40'
+                        ? 'bg-mario-sky text-white'
+                        : 'bg-mario-green text-white'
                     }`}
                   >
                     {cert.kind === 'Notebooks' ? (
@@ -117,10 +117,10 @@ export function CertificationsPage() {
                   </span>
                 </div>
 
-                <h2 className="font-display text-sm md:text-base font-bold text-white leading-snug tracking-wide">
+                <h2 className="text-base font-extrabold text-slate-950 leading-snug">
                   {cert.name}
                 </h2>
-                <p className="text-xs md:text-sm text-cyber-muted leading-relaxed">
+                <p className="text-xs md:text-sm text-slate-700 leading-relaxed">
                   {cert.focus}
                 </p>
               </div>

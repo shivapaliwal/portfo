@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { CopilotDrawer } from './components/CopilotDrawer';
-import { CyberNav } from './components/CyberNav';
+import { MarioNav } from './components/MarioNav';
 import { AboutPage } from './components/pages/AboutPage';
 import { AwardsPage } from './components/pages/AwardsPage';
 import { CertificationsPage } from './components/pages/CertificationsPage';
 import { ContactPage } from './components/pages/ContactPage';
 import { EducationPage } from './components/pages/EducationPage';
 import { ExperiencePage } from './components/pages/ExperiencePage';
+import { GamePage } from './components/pages/GamePage';
 import { LeadershipPage } from './components/pages/LeadershipPage';
 import { ProjectsPage } from './components/pages/ProjectsPage';
 import { SkillsPage } from './components/pages/SkillsPage';
@@ -23,6 +24,7 @@ function getInitialSection(): SectionId {
 
 export function App() {
   const [activeSection, setActiveSection] = useState<SectionId>(getInitialSection);
+  const [coins, setCoins] = useState(13);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -68,33 +70,44 @@ export function App() {
         return <AwardsPage />;
       case 'contact':
         return <ContactPage />;
+      case 'game':
+        return <GamePage onCollectCoin={() => setCoins((c) => c + 1)} />;
     }
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-cyber-bg cyber-grid-bg text-cyber-fg font-sans overflow-x-hidden">
-      {/* Ambient Neon Glows & Subtle Scanlines */}
-      <div className="pointer-events-none fixed inset-0 cyber-scanlines z-0" />
-      <div className="pointer-events-none fixed -top-40 -left-40 h-96 w-96 rounded-full bg-cyber-cyan/10 blur-[120px] z-0" />
-      <div className="pointer-events-none fixed -bottom-40 -right-40 h-96 w-96 rounded-full bg-cyber-pink/10 blur-[120px] z-0" />
+    <div className="relative min-h-screen flex flex-col mario-sky-bg text-slate-900 font-sans overflow-x-hidden">
+      {/* Decorative Floating Pixel Clouds */}
+      <div className="pointer-events-none fixed inset-x-0 top-24 z-0 overflow-hidden opacity-85">
+        <div className="max-w-7xl mx-auto relative h-32">
+          <div className="absolute left-6 top-2 w-24 h-8 bg-white border-2 border-slate-900 shadow-pixel-sm animate-float" />
+          <div className="absolute left-12 -top-2 w-12 h-6 bg-white border-t-2 border-x-2 border-slate-900 animate-float" />
+          <div className="hidden md:block absolute right-16 top-6 w-28 h-9 bg-white border-2 border-slate-900 shadow-pixel-sm animate-float" />
+          <div className="hidden md:block absolute right-24 top-2 w-14 h-6 bg-white border-t-2 border-x-2 border-slate-900 animate-float" />
+        </div>
+      </div>
 
-      <CyberNav activeSection={activeSection} onSelectSection={handleSelectSection} />
+      <MarioNav
+        activeSection={activeSection}
+        onSelectSection={handleSelectSection}
+        coins={coins}
+      />
 
       <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 md:px-8 py-8 md:py-10">
         <div key={activeSection} className="animate-fade-in">
           {renderSection(activeSection)}
         </div>
 
-        {/* Cyberpunk Sector Prev/Next Navigation */}
-        <div className="mt-12 pt-6 border-t border-cyber-border flex items-center justify-between gap-4">
+        {/* World Stage Prev/Next Warp Buttons */}
+        <div className="mt-10 pt-6 border-t-4 border-slate-950/20 flex items-center justify-between gap-4">
           {prevSection ? (
             <button
               type="button"
               onClick={() => handleSelectSection(prevSection.id)}
-              className="cyber-chamfer-sm inline-flex items-center gap-2 px-4 py-2 bg-cyber-panel hover:bg-cyber-surface border border-cyber-border hover:border-cyber-cyan/60 text-xs font-mono text-cyber-muted hover:text-cyber-cyan transition-colors"
+              className="pixel-btn inline-flex items-center gap-2 px-4 py-2.5 bg-mario-cream hover:bg-white text-slate-950 font-pixel text-[10px]"
             >
               <ChevronLeft className="w-4 h-4" />
-              <span>PREV // {prevSection.id.toUpperCase()}</span>
+              <span>PREV: {prevSection.id.toUpperCase()}</span>
             </button>
           ) : (
             <div />
@@ -104,9 +117,9 @@ export function App() {
             <button
               type="button"
               onClick={() => handleSelectSection(nextSection.id)}
-              className="cyber-chamfer-sm inline-flex items-center gap-2 px-4 py-2 bg-cyber-panel hover:bg-cyber-surface border border-cyber-cyan/40 hover:border-cyber-pink text-xs font-mono text-cyber-cyan hover:text-cyber-pink transition-colors shadow-neon-cyan"
+              className="pixel-btn inline-flex items-center gap-2 px-4 py-2.5 bg-mario-yellow hover:bg-white text-slate-950 font-pixel text-[10px]"
             >
-              <span>NEXT // {nextSection.id.toUpperCase()}</span>
+              <span>NEXT: {nextSection.id.toUpperCase()}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           ) : (
@@ -115,13 +128,15 @@ export function App() {
         </div>
       </main>
 
-      <footer className="relative z-10 border-t border-cyber-border bg-cyber-bg/90 py-4 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-cyber-muted">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-cyber-lime animate-pulse" />
-            <span>SHIVANG PALIWAL // AI &amp; ML SPECIALIZATION</span>
+      {/* Classic Mario Grass & Ground Footer */}
+      <footer className="relative z-10 mario-ground-strip border-t-4 border-slate-950 pt-6 pb-4 px-6 text-white">
+        <div className="max-w-6xl mx-auto bg-mario-night/90 border-3 border-slate-950 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono shadow-pixel-sm">
+          <div className="flex items-center gap-2 font-bold text-mario-yellow">
+            <span>★ SHIVANG PALIWAL — AI &amp; ML SUPER WORLD</span>
           </div>
-          <div>TENSORFLOW · OPENCV · DEEP LEARNING · COMPUTER VISION</div>
+          <div className="text-slate-200">
+            TENSORFLOW · OPENCV · DEEP LEARNING · COMPUTER VISION
+          </div>
         </div>
       </footer>
 

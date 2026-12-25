@@ -3,14 +3,14 @@ import { portfolioData } from '../../data/portfolio';
 
 export function LeadershipPage() {
   return (
-    <div className="space-y-6 text-cyber-fg">
-      <div className="border-b border-cyber-border pb-4">
-        <div className="font-mono text-xs text-cyber-pink mb-1">
-          SECTOR 07 // COMMAND &amp; COMMUNITY
+    <div className="space-y-6 text-slate-900">
+      <div className="pixel-card p-5">
+        <div className="font-pixel text-[10px] text-mario-red mb-1.5">
+          WORLD 1-7 // GUILDS &amp; CLUBS
         </div>
-        <h1 className="font-display text-2xl md:text-3xl font-bold text-white flex items-center gap-2.5 uppercase tracking-wide">
-          <Users className="w-6 h-6 text-cyber-pink" />
-          <span>Leadership &amp; Activities</span>
+        <h1 className="font-pixel text-lg md:text-xl text-slate-950 flex items-center gap-2.5">
+          <Users className="w-5 h-5 text-mario-green" />
+          <span>LEADERSHIP &amp; ACTIVITIES</span>
         </h1>
       </div>
 
@@ -18,25 +18,25 @@ export function LeadershipPage() {
         {portfolioData.leadership.map((item) => (
           <article
             key={`${item.organization}-${item.role}`}
-            className="cyber-chamfer border border-cyber-border hover:border-cyber-pink/50 bg-cyber-surface/90 p-5 md:p-6 space-y-3.5 transition-colors"
+            className="pixel-card p-5 md:p-6 space-y-3.5"
           >
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
               <div>
-                <h2 className="font-display text-lg md:text-xl font-bold text-white flex items-center gap-2 tracking-wide">
-                  <ShieldCheck className="w-4 h-4 text-cyber-cyan shrink-0" />
+                <h2 className="text-lg md:text-xl font-extrabold text-slate-950 flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-mario-red shrink-0" />
                   <span>{item.role}</span>
                 </h2>
-                <p className="text-sm font-semibold text-cyber-pink mt-1">
+                <p className="text-sm font-bold text-mario-brick mt-1">
                   {item.organization}
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono bg-cyber-panel text-cyber-yellow border border-cyber-yellow/35 self-start">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-mono font-bold bg-mario-yellow text-slate-950 border-2 border-slate-950 self-start">
                 <Calendar className="w-3.5 h-3.5" />
                 {item.timeframe}
               </span>
             </div>
 
-            <ul className="list-disc list-outside ml-5 space-y-1.5 text-sm md:text-base text-cyber-fg/85">
+            <ul className="list-disc list-outside ml-5 space-y-1.5 text-sm md:text-base text-slate-800">
               {item.description.map((desc, idx) => (
                 <li key={idx}>{desc}</li>
               ))}
@@ -47,7 +47,7 @@ export function LeadershipPage() {
                 {item.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-0.5 rounded text-xs font-mono bg-cyber-panel text-cyber-cyan border border-cyber-cyan/25"
+                    className="px-2.5 py-0.5 text-xs font-mono font-bold bg-white text-slate-900 border-2 border-slate-950"
                   >
                     #{tag}
                   </span>

@@ -47,7 +47,7 @@ export const portfolioData = {
     location: 'Bennett University, Greater Noida, Uttar Pradesh, India',
     // Update these profile URLs with your exact handles if desired
     linkedin: 'https://www.linkedin.com/in/shivang-paliwal',
-    github: 'https://github.com/shivangpaliwal',
+    github: 'https://github.com/shivapaliwal',
   },
   socialLinks: [
     {
@@ -59,7 +59,7 @@ export const portfolioData = {
     },
     {
       name: 'GitHub',
-      url: 'https://github.com/shivangpaliwal',
+      url: 'https://github.com/shivapaliwal',
       handle: 'GitHub',
       tooltip: 'GitHub Profile',
       kind: 'github',
@@ -102,6 +102,7 @@ export const portfolioData = {
     { id: 'leadership', title: 'leadership.sh', language: 'Shell Script', path: 'scripts/leadership.sh' },
     { id: 'awards', title: 'awards.log', language: 'Log', path: 'logs/awards.log' },
     { id: 'contact', title: 'contact.html', language: 'HTML', path: 'public/contact.html' },
+    { id: 'game', title: 'mario-game', language: 'Arcade', path: 'world-1-1', badge: 'PLAY' },
   ] as SectionItem[],
   experience: [
     {

@@ -2,64 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom sleek cyberpunk scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #05050b;
+  background: #3b73df;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 240, 255, 0.25);
-  border-radius: 9999px;
+  background: #fbd000;
+  border: 2px solid #111827;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 0, 127, 0.55);
+  background: #e52521;
 }
 
-/* Perspective cyber-grid background */
-.cyber-grid-bg {
-  background-color: #05050b;
+/* Classic Mario Sky + Subtle Pixel Grid */
+.mario-sky-bg {
+  background: linear-gradient(180deg, #4b84f5 0%, #6ba3ff 58%, #9cc4ff 100%);
+}
+
+/* Brick pattern for Mario headers / ground dividers */
+.mario-brick-pattern {
+  background-color: #c84c0c;
   background-image:
-    linear-gradient(to right, rgba(0, 240, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 0, 127, 0.045) 1px, transparent 1px);
-  background-size: 38px 38px;
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 2px, transparent 2px),
+    linear-gradient(to right, rgba(17, 24, 39, 0.65) 2px, transparent 2px),
+    linear-gradient(to bottom, transparent 14px, rgba(17, 24, 39, 0.65) 14px, rgba(17, 24, 39, 0.65) 16px, transparent 16px);
+  background-size: 32px 32px;
 }
 
-/* Subtle CRT scanline texture (very low opacity for crisp readability) */
-.cyber-scanlines {
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 2px,
-    rgba(0, 240, 255, 0.025) 3px,
-    rgba(0, 240, 255, 0.025) 4px
-  );
+/* Ground block stripe */
+.mario-ground-strip {
+  background-color: #e09050;
+  background-image:
+    linear-gradient(180deg, #43b047 0px, #43b047 10px, #257a29 10px, #257a29 14px, transparent 14px),
+    radial-gradient(#b8692c 20%, transparent 22%);
+  background-size: 100% 100%, 22px 22px;
 }
 
-/* Chamfered cyberpunk corner cut */
-.cyber-chamfer {
-  clip-path: polygon(
-    0 12px,
-    12px 0,
-    100% 0,
-    100% calc(100% - 12px),
-    calc(100% - 12px) 100%,
-    0 100%
-  );
+/* Pixel arcade card */
+.pixel-card {
+  background-color: #fff9e6;
+  border: 4px solid #111827;
+  box-shadow: 6px 6px 0px #111827;
 }
 
-.cyber-chamfer-sm {
-  clip-path: polygon(
-    0 8px,
-    8px 0,
-    100% 0,
-    100% calc(100% - 8px),
-    calc(100% - 8px) 100%,
-    0 100%
-  );
+.pixel-btn {
+  border: 3px solid #111827;
+  box-shadow: 4px 4px 0px #111827;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #111827;
 }

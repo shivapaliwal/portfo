@@ -4,43 +4,50 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Orbitron', 'Inter', 'sans-serif'],
+        pixel: ['"Press Start 2P"', 'monospace'],
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        cyber: {
-          bg: '#05050b',
-          surface: '#0b0d1a',
-          panel: '#101326',
-          border: '#1e2444',
-          cyan: '#00f0ff',
-          pink: '#ff007f',
-          purple: '#9d4edd',
-          yellow: '#fcee0a',
-          lime: '#39ff14',
-          fg: '#e6edf7',
-          muted: '#8d99b8',
+        mario: {
+          sky: '#5c94fc',
+          'sky-dark': '#3b73df',
+          red: '#e52521',
+          'red-dark': '#b71c1c',
+          yellow: '#fbd000',
+          'yellow-dark': '#d49b00',
+          green: '#43b047',
+          'green-dark': '#257a29',
+          brick: '#c84c0c',
+          'brick-dark': '#8a3204',
+          ground: '#e09050',
+          cream: '#fff9e6',
+          night: '#181d38',
         },
       },
       boxShadow: {
-        'neon-cyan': '0 0 18px rgba(0, 240, 255, 0.28)',
-        'neon-pink': '0 0 18px rgba(255, 0, 127, 0.28)',
-        'neon-yellow': '0 0 16px rgba(252, 238, 10, 0.24)',
+        pixel: '4px 4px 0px #111827',
+        'pixel-lg': '6px 6px 0px #111827',
+        'pixel-sm': '3px 3px 0px #111827',
       },
       keyframes: {
         'fade-in': {
           '0%': { opacity: '0', transform: 'translateY(8px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        scan: {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(100vh)' },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-6px)' },
+        },
+        'coin-bob': {
+          '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+          '50%': { transform: 'translateY(-4px) scale(1.06)' },
         },
       },
       animation: {
-        'fade-in': 'fade-in 0.26s ease-out',
-        scan: 'scan 8s linear infinite',
+        'fade-in': 'fade-in 0.24s ease-out',
+        float: 'float 4s ease-in-out infinite',
+        'coin-bob': 'coin-bob 1.8s ease-in-out infinite',
       },
     },
   },

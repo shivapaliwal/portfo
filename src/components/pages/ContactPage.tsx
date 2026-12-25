@@ -42,31 +42,31 @@ export function ContactPage() {
   };
 
   return (
-    <div className="space-y-6 text-cyber-fg">
-      <div className="border-b border-cyber-border pb-4">
-        <div className="font-mono text-xs text-cyber-pink mb-1">
-          SECTOR 09 // TRANSMISSION UPLINK
+    <div className="space-y-6 text-slate-900">
+      <div className="pixel-card p-5">
+        <div className="font-pixel text-[10px] text-mario-red mb-1.5">
+          WORLD 1-9 // WARP PIPE HUB
         </div>
-        <h1 className="font-display text-2xl md:text-3xl font-bold text-white flex items-center gap-2.5 uppercase tracking-wide">
-          <Mail className="w-6 h-6 text-cyber-cyan" />
-          <span>Contact &amp; Links</span>
+        <h1 className="font-pixel text-lg md:text-xl text-slate-950 flex items-center gap-2.5">
+          <Mail className="w-5 h-5 text-mario-green" />
+          <span>CONTACT &amp; LINKS</span>
         </h1>
       </div>
 
       {/* Direct Contact Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="cyber-chamfer-sm border border-cyber-cyan/40 bg-cyber-surface/90 p-4 flex items-center justify-between gap-3">
+        <div className="pixel-card p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="p-2.5 rounded bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/35 shrink-0">
+            <div className="p-2.5 bg-mario-red text-white border-2 border-slate-950 shrink-0">
               <Mail className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-cyber-muted">
+              <div className="text-[10px] font-mono font-bold uppercase text-slate-500">
                 Direct Email
               </div>
               <a
                 href={`mailto:${portfolioData.contact.email}`}
-                className="text-sm font-mono text-white hover:text-cyber-cyan truncate block"
+                className="text-sm font-mono font-bold text-slate-950 hover:text-mario-red truncate block"
               >
                 {portfolioData.contact.email}
               </a>
@@ -76,28 +76,28 @@ export function ContactPage() {
             type="button"
             onClick={() => copyValue('email', portfolioData.contact.email)}
             aria-label="Copy email"
-            className="p-2 rounded bg-cyber-panel hover:border-cyber-cyan border border-cyber-border text-cyber-muted hover:text-cyber-cyan transition-colors shrink-0"
+            className="pixel-btn p-2 bg-mario-yellow text-slate-950 shrink-0"
           >
             {copied === 'email' ? (
-              <Check className="w-4 h-4 text-cyber-lime" />
+              <Check className="w-4 h-4 text-mario-green-dark" />
             ) : (
               <Copy className="w-4 h-4" />
             )}
           </button>
         </div>
 
-        <div className="cyber-chamfer-sm border border-cyber-pink/40 bg-cyber-surface/90 p-4 flex items-center justify-between gap-3">
+        <div className="pixel-card p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="p-2.5 rounded bg-cyber-pink/15 text-cyber-pink border border-cyber-pink/35 shrink-0">
+            <div className="p-2.5 bg-mario-green text-white border-2 border-slate-950 shrink-0">
               <Phone className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-cyber-muted">
-                Voice / Phone
+              <div className="text-[10px] font-mono font-bold uppercase text-slate-500">
+                Phone
               </div>
               <a
                 href={`tel:${portfolioData.contact.phone.replace(/\s+/g, '')}`}
-                className="text-sm font-mono text-white hover:text-cyber-pink truncate block"
+                className="text-sm font-mono font-bold text-slate-950 hover:text-mario-green-dark truncate block"
               >
                 {portfolioData.contact.phone}
               </a>
@@ -107,10 +107,10 @@ export function ContactPage() {
             type="button"
             onClick={() => copyValue('phone', portfolioData.contact.phone)}
             aria-label="Copy phone"
-            className="p-2 rounded bg-cyber-panel hover:border-cyber-pink border border-cyber-border text-cyber-muted hover:text-cyber-pink transition-colors shrink-0"
+            className="pixel-btn p-2 bg-mario-yellow text-slate-950 shrink-0"
           >
             {copied === 'phone' ? (
-              <Check className="w-4 h-4 text-cyber-lime" />
+              <Check className="w-4 h-4 text-mario-green-dark" />
             ) : (
               <Copy className="w-4 h-4" />
             )}
@@ -118,63 +118,63 @@ export function ContactPage() {
         </div>
       </div>
 
-      {/* Network Nodes */}
+      {/* Warp Links */}
       <section className="space-y-3">
-        <h2 className="text-xs font-mono uppercase tracking-widest text-cyber-muted">
-          Network Nodes &amp; Location
+        <h2 className="font-pixel text-xs text-white drop-shadow-[2px_2px_0_#111827]">
+          WARP LINKS &amp; BASE
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <a
             href={portfolioData.contact.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="cyber-chamfer-sm flex items-center justify-between p-3.5 bg-cyber-surface/85 border border-cyber-border hover:border-cyber-cyan transition-colors"
+            className="pixel-card p-3.5 flex items-center justify-between hover:bg-mario-yellow transition-colors"
           >
-            <span className="flex items-center gap-3 text-sm font-mono text-white">
-              <Globe className="w-4 h-4 text-cyber-cyan" />
+            <span className="flex items-center gap-3 text-sm font-mono font-bold text-slate-950">
+              <Globe className="w-4 h-4 text-mario-sky-dark" />
               <span>{portfolioData.contact.websiteLabel}</span>
             </span>
-            <ExternalLink className="w-4 h-4 text-cyber-muted" />
+            <ExternalLink className="w-4 h-4 text-slate-700" />
           </a>
 
           <a
             href={portfolioData.contact.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="cyber-chamfer-sm flex items-center justify-between p-3.5 bg-cyber-surface/85 border border-cyber-border hover:border-cyber-cyan transition-colors"
+            className="pixel-card p-3.5 flex items-center justify-between hover:bg-mario-yellow transition-colors"
           >
-            <span className="flex items-center gap-3 text-sm font-mono text-white">
-              <Linkedin className="w-4 h-4 text-cyber-cyan" />
+            <span className="flex items-center gap-3 text-sm font-mono font-bold text-slate-950">
+              <Linkedin className="w-4 h-4 text-blue-700" />
               <span>LinkedIn Profile</span>
             </span>
-            <ExternalLink className="w-4 h-4 text-cyber-muted" />
+            <ExternalLink className="w-4 h-4 text-slate-700" />
           </a>
 
           <a
             href={portfolioData.contact.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="cyber-chamfer-sm flex items-center justify-between p-3.5 bg-cyber-surface/85 border border-cyber-border hover:border-cyber-pink transition-colors"
+            className="pixel-card p-3.5 flex items-center justify-between hover:bg-mario-yellow transition-colors"
           >
-            <span className="flex items-center gap-3 text-sm font-mono text-white">
-              <Github className="w-4 h-4 text-cyber-pink" />
-              <span>GitHub Profile</span>
+            <span className="flex items-center gap-3 text-sm font-mono font-bold text-slate-950">
+              <Github className="w-4 h-4 text-slate-950" />
+              <span>GitHub (shivapaliwal)</span>
             </span>
-            <ExternalLink className="w-4 h-4 text-cyber-muted" />
+            <ExternalLink className="w-4 h-4 text-slate-700" />
           </a>
 
-          <div className="cyber-chamfer-sm flex items-center gap-3 p-3.5 bg-cyber-surface/85 border border-cyber-border text-sm font-mono text-cyber-fg/90">
-            <MapPin className="w-4 h-4 text-cyber-lime shrink-0" />
+          <div className="pixel-card p-3.5 flex items-center gap-3 text-sm font-mono font-bold text-slate-900">
+            <MapPin className="w-4 h-4 text-mario-red shrink-0" />
             <span className="truncate">{portfolioData.contact.location}</span>
           </div>
         </div>
       </section>
 
-      {/* Transmission Form */}
-      <section className="cyber-chamfer border border-cyber-border bg-cyber-surface/85 p-6 space-y-4">
-        <h2 className="font-display text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-cyber-pink" />
-          <span>Send Direct Transmission</span>
+      {/* Message Form */}
+      <section className="pixel-card p-6 space-y-4">
+        <h2 className="font-pixel text-xs text-slate-950 flex items-center gap-2">
+          <Sparkles className="w-4 h-4 text-mario-red" />
+          <span>SEND MESSAGE PIPE</span>
         </h2>
         <form onSubmit={handleCompose} className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -183,30 +183,30 @@ export function ContactPage() {
               value={senderName}
               onChange={(e) => setSenderName(e.target.value)}
               placeholder="Your Name"
-              className="rounded bg-cyber-bg border border-cyber-border px-3.5 py-2.5 text-sm font-mono text-cyber-fg placeholder:text-cyber-muted/60 focus:outline-none focus:border-cyber-cyan"
+              className="bg-white border-3 border-slate-950 px-3.5 py-2.5 text-sm font-mono text-slate-950 placeholder:text-slate-500 focus:outline-none"
             />
             <input
               type="text"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="Subject (AI/ML Freelance / Collaboration)"
-              className="rounded bg-cyber-bg border border-cyber-border px-3.5 py-2.5 text-sm font-mono text-cyber-fg placeholder:text-cyber-muted/60 focus:outline-none focus:border-cyber-cyan"
+              className="bg-white border-3 border-slate-950 px-3.5 py-2.5 text-sm font-mono text-slate-950 placeholder:text-slate-500 focus:outline-none"
             />
           </div>
           <textarea
             rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Write your transmission..."
+            placeholder="Write your message..."
             required
-            className="w-full rounded bg-cyber-bg border border-cyber-border px-3.5 py-2.5 text-sm font-mono text-cyber-fg placeholder:text-cyber-muted/60 focus:outline-none focus:border-cyber-cyan"
+            className="w-full bg-white border-3 border-slate-950 px-3.5 py-2.5 text-sm font-mono text-slate-950 placeholder:text-slate-500 focus:outline-none"
           />
           <button
             type="submit"
-            className="cyber-chamfer-sm inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-cyber-cyan to-cyan-400 text-slate-950 font-display font-bold text-xs tracking-wider hover:from-cyber-pink hover:to-pink-500 hover:text-white transition-all shadow-neon-cyan"
+            className="pixel-btn inline-flex items-center gap-2 px-5 py-3 bg-mario-green hover:bg-mario-green-dark text-white font-pixel text-[10px]"
           >
             <Send className="w-4 h-4" />
-            <span>TRANSMIT EMAIL</span>
+            <span>SEND EMAIL</span>
           </button>
         </form>
       </section>
