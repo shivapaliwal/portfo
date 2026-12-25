@@ -1,5 +1,6 @@
 import { BookOpen, Calendar, GraduationCap, MapPin } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
+import { TiltCard3D } from '../TiltCard3D';
 
 export function EducationPage() {
   return (
@@ -14,7 +15,8 @@ export function EducationPage() {
 
       <div className="space-y-5">
         {portfolioData.education.map((edu) => (
-          <article key={edu.institution} className="pixel-card p-6 md:p-7 space-y-5">
+          <TiltCard3D key={edu.institution} intensity={4}>
+            <article className="pixel-card p-6 md:p-7 space-y-5">
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
               <div>
                 <h2 className="text-xl md:text-2xl font-extrabold text-slate-950">
@@ -72,7 +74,8 @@ export function EducationPage() {
                 </div>
               </div>
             )}
-          </article>
+            </article>
+          </TiltCard3D>
         ))}
       </div>
     </div>

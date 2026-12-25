@@ -33,7 +33,7 @@ export interface ExperienceItem {
   location: string;
   role: string;
   timeframe: string;
-  category: 'Founder & Leadership' | 'Freelance AI/ML' | 'Internship';
+  category: 'Co-Founder & Leadership' | 'Freelance AI/ML' | 'Internship';
   description: string[];
   technologies?: string[];
   link?: string;

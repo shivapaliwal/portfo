@@ -39,7 +39,7 @@ function generateReply(query: string, onSelectSection: (id: SectionId) => void):
 
   if (q.includes('poperrors') || q.includes('founder') || q.includes('experience') || q.includes('freelance') || q.includes('intern')) {
     onSelectSection('experience');
-    return `Shivang is Founder of PopErrors (Indian EdTech platform with automated Java/Python/C/C++ tutor & AI cheating detection), Freelance AI/ML & Software Developer (CCTV construction safety anomaly detection, ML wellness app, fragrance e-commerce), and Marketing Intern at Rasik Infra Constructions (2024 & 2026).`;
+    return `Shivang is Co-Founder of PopErrors (Indian EdTech platform with automated Java/Python/C/C++ tutor & AI cheating detection), Freelance AI/ML & Software Developer (CCTV construction safety anomaly detection, ML wellness app, fragrance e-commerce), and Marketing Intern at Rasik Infra Constructions (2024 & 2026).`;
   }
 
   if (q.includes('skill') || q.includes('stack') || q.includes('python') || q.includes('opencv')) {

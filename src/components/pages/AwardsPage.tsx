@@ -1,5 +1,6 @@
 import { Award, Sparkles, Trophy } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
+import { TiltCard3D } from '../TiltCard3D';
 
 export function AwardsPage() {
   return (
@@ -16,10 +17,8 @@ export function AwardsPage() {
 
       <div className="space-y-4">
         {portfolioData.awards.map((award) => (
-          <article
-            key={award.title}
-            className="bg-mario-yellow border-4 border-slate-950 shadow-pixel-lg p-6 md:p-7 space-y-3.5"
-          >
+          <TiltCard3D key={award.title} intensity={6}>
+            <article className="bg-mario-yellow border-4 border-slate-950 shadow-pixel-lg p-6 md:p-7 space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 text-mario-red font-pixel text-[10px]">
                 <Trophy className="w-4 h-4" />
@@ -32,12 +31,13 @@ export function AwardsPage() {
 
             <h2 className="text-xl md:text-2xl font-extrabold text-slate-950">{award.title}</h2>
             <p className="text-sm md:text-base font-medium text-slate-900">{award.description}</p>
-            {award.highlight && (
-              <p className="text-xs md:text-sm font-mono font-semibold text-white bg-mario-night border-2 border-slate-950 p-3.5">
-                &gt;&gt; {award.highlight}
-              </p>
-            )}
-          </article>
+              {award.highlight && (
+                <p className="text-xs md:text-sm font-mono font-semibold text-white bg-mario-night border-2 border-slate-950 p-3.5">
+                  &gt;&gt; {award.highlight}
+                </p>
+              )}
+            </article>
+          </TiltCard3D>
         ))}
       </div>
 

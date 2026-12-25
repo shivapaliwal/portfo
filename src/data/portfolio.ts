@@ -108,9 +108,9 @@ export const portfolioData = {
     {
       company: 'PopErrors (EdTech Platform)',
       location: 'India',
-      role: 'Founder',
+      role: 'Co-Founder',
       timeframe: 'EdTech Venture',
-      category: 'Founder & Leadership',
+      category: 'Co-Founder & Leadership',
       description: [
         'Co-founded an Indian educational technology platform for programming education and automated assessment.',
         'Built an automated programming tutor supporting Java, Python, C, and C++.',
@@ -322,7 +322,7 @@ export const portfolioData = {
   ] as CertificationItem[],
   leadership: [
     {
-      role: 'Founder',
+      role: 'Co-Founder',
       organization: 'PopErrors (EdTech Platform)',
       timeframe: 'EdTech Initiative',
       description: [
@@ -330,7 +330,7 @@ export const portfolioData = {
         'Built an automated programming tutor supporting Java, Python, C, and C++.',
         'Designed AI-based cheating detection and online proctoring systems for institutions.',
       ],
-      tags: ['Founder', 'EdTech', 'AI Proctoring'],
+      tags: ['Co-Founder', 'EdTech', 'AI Proctoring'],
     },
     {
       role: 'Mobile Development Member',

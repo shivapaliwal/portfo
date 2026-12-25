@@ -1,5 +1,6 @@
 import { Calendar, ShieldCheck, Users } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
+import { TiltCard3D } from '../TiltCard3D';
 
 export function LeadershipPage() {
   return (
@@ -16,10 +17,8 @@ export function LeadershipPage() {
 
       <div className="space-y-5">
         {portfolioData.leadership.map((item) => (
-          <article
-            key={`${item.organization}-${item.role}`}
-            className="pixel-card p-5 md:p-6 space-y-3.5"
-          >
+          <TiltCard3D key={`${item.organization}-${item.role}`} intensity={5}>
+            <article className="pixel-card p-5 md:p-6 space-y-3.5">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
               <div>
                 <h2 className="text-lg md:text-xl font-extrabold text-slate-950 flex items-center gap-2">
@@ -54,7 +53,8 @@ export function LeadershipPage() {
                 ))}
               </div>
             )}
-          </article>
+            </article>
+          </TiltCard3D>
         ))}
       </div>
     </div>

@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import { BookMarked, CheckCircle2, FileBadge2, Search } from 'lucide-react';
+import { BookMarked, CheckCircle2, ExternalLink, FileBadge2, Search } from 'lucide-react';
 import { portfolioData } from '../../data/portfolio';
 import { CertificationItem } from '../../types/portfolio';
+import { TiltCard3D } from '../TiltCard3D';
 
 type CertCategory = 'All' | CertificationItem['category'];
 
@@ -92,39 +93,73 @@ export function CertificationsPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filtered.map((cert) => (
-            <article
-              key={cert.name}
-              className="pixel-card p-5 flex flex-col justify-between gap-3"
-            >
-              <div className="space-y-2.5">
-                <div className="flex items-start justify-between gap-2">
-                  <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold bg-mario-yellow text-slate-950 border-2 border-slate-950">
-                    {cert.category}
-                  </span>
-                  <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-mono font-bold border-2 border-slate-950 ${
-                      cert.kind === 'Notebooks'
-                        ? 'bg-mario-sky text-white'
-                        : 'bg-mario-green text-white'
-                    }`}
-                  >
-                    {cert.kind === 'Notebooks' ? (
-                      <BookMarked className="w-3 h-3" />
-                    ) : (
-                      <CheckCircle2 className="w-3 h-3" />
-                    )}
-                    {cert.kind}
-                  </span>
-                </div>
+            <TiltCard3D key={cert.name} intensity={6}>
+              <article className="pixel-card p-5 flex flex-col justify-between gap-3 h-full">
+                <div className="space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold bg-mario-yellow text-slate-950 border-2 border-slate-950">
+                      {cert.category}
+                    </span>
 
-                <h2 className="text-base font-extrabold text-slate-950 leading-snug">
-                  {cert.name}
-                </h2>
-                <p className="text-xs md:text-sm text-slate-700 leading-relaxed">
-                  {cert.focus}
-                </p>
-              </div>
-            </article>
+                    {cert.verifyUrl ? (
+                      <a
+                        href={cert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-mono font-bold border-2 border-slate-950 hover:brightness-110 transition-all ${
+                          cert.kind === 'Notebooks'
+                            ? 'bg-mario-sky text-white'
+                            : 'bg-mario-green text-white'
+                        }`}
+                      >
+                        {cert.kind === 'Notebooks' ? (
+                          <BookMarked className="w-3 h-3" />
+                        ) : (
+                          <CheckCircle2 className="w-3 h-3" />
+                        )}
+                        <span>{cert.kind}</span>
+                        <ExternalLink className="w-3 h-3 ml-0.5" />
+                      </a>
+                    ) : (
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-mono font-bold border-2 border-slate-950 ${
+                          cert.kind === 'Notebooks'
+                            ? 'bg-mario-sky text-white'
+                            : 'bg-mario-green text-white'
+                        }`}
+                      >
+                        {cert.kind === 'Notebooks' ? (
+                          <BookMarked className="w-3 h-3" />
+                        ) : (
+                          <CheckCircle2 className="w-3 h-3" />
+                        )}
+                        {cert.kind}
+                      </span>
+                    )}
+                  </div>
+
+                  {cert.verifyUrl ? (
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-start gap-1.5 text-base font-extrabold text-slate-950 hover:text-mario-red leading-snug transition-colors"
+                    >
+                      <span>{cert.name}</span>
+                      <ExternalLink className="w-4 h-4 shrink-0 mt-0.5" />
+                    </a>
+                  ) : (
+                    <h2 className="text-base font-extrabold text-slate-950 leading-snug">
+                      {cert.name}
+                    </h2>
+                  )}
+
+                  <p className="text-xs md:text-sm text-slate-700 leading-relaxed">
+                    {cert.focus}
+                  </p>
+                </div>
+              </article>
+            </TiltCard3D>
           ))}
         </div>
       )}

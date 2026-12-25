@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { CopilotDrawer } from './components/CopilotDrawer';
+import { CustomCursor } from './components/CustomCursor';
 import { MarioNav } from './components/MarioNav';
+import { Scene3DBackground } from './components/Scene3DBackground';
 import { AboutPage } from './components/pages/AboutPage';
 import { AwardsPage } from './components/pages/AwardsPage';
 import { CertificationsPage } from './components/pages/CertificationsPage';
@@ -53,7 +55,12 @@ export function App() {
   const renderSection = (id: SectionId) => {
     switch (id) {
       case 'about':
-        return <AboutPage onOpenTab={handleSelectSection} />;
+        return (
+          <AboutPage
+            onOpenTab={handleSelectSection}
+            onCoinPop={() => setCoins((c) => c + 1)}
+          />
+        );
       case 'experience':
         return <ExperiencePage />;
       case 'skills':
@@ -77,6 +84,9 @@ export function App() {
 
   return (
     <div className="relative min-h-screen flex flex-col mario-sky-bg text-slate-900 font-sans overflow-x-hidden">
+      <CustomCursor />
+      <Scene3DBackground />
+
       {/* Decorative Floating Pixel Clouds */}
       <div className="pointer-events-none fixed inset-x-0 top-24 z-0 overflow-hidden opacity-85">
         <div className="max-w-7xl mx-auto relative h-32">
