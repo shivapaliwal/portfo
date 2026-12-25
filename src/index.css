@@ -154,6 +154,42 @@
   animation: pop-up 0.75s ease-out forwards;
 }
 
+@keyframes jumpscare-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-14deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.22) rotate(8deg);
+  }
+  65% {
+    transform: scale(0.94) rotate(-6deg);
+  }
+  82% {
+    transform: scale(1.08) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes monster-bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+.animate-jumpscare {
+  animation:
+    jumpscare-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    monster-bob 1.2s ease-in-out 0.36s infinite;
+}
+
 /* Custom Cursor Hide Native Pointer on Desktop */
 @media (pointer: fine) {
   body.custom-cursor-active,

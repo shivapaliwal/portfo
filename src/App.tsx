@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { CopilotDrawer } from './components/CopilotDrawer';
 import { CustomCursor } from './components/CustomCursor';
 import { MarioNav } from './components/MarioNav';
+import { MonsterPopGame } from './components/MonsterPopGame';
 import { Scene3DBackground } from './components/Scene3DBackground';
 import { AboutPage } from './components/pages/AboutPage';
 import { AwardsPage } from './components/pages/AwardsPage';
@@ -151,6 +152,7 @@ export function App() {
       </footer>
 
       <CopilotDrawer onSelectSection={handleSelectSection} />
+      <MonsterPopGame onMonsterPop={() => setCoins((c) => c + 1)} />
     </div>
   );
 }
